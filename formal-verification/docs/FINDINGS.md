@@ -1,6 +1,6 @@
 # Findings: Safety Arbitrator
 
-**Subject:** `SafetyArbitrator` of autosar-soa-gateway, copy in `vendor/` (version 2.1.0)
+**Subject:** `SafetyArbitrator` of autosar-soa-gateway, copy in `vendor/` (version 2.1.1)
 **Method:** enumeration of all combinations of failed domains and external requests, see
 [README.md](../README.md)
 **Date:** 2026-12-22
@@ -11,8 +11,6 @@
 | F-02 | A second failed sensor could lead to a less severe state | Corrected in autosar-soa-gateway |
 | F-03 | The emergency stop could not be reached | Corrected in autosar-soa-gateway 2.0.0 |
 | F-04 | A degraded domain has no influence on the state | Confirmed, decision of the project |
-
----
 
 ## F-01: V2X and ultrasonic faults have no influence
 

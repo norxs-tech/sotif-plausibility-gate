@@ -1,6 +1,6 @@
 # Coverage Record
 
-**Version:** 0.2.0, 2026-12-22
+**Version:** 0.2.1, 2026-12-22
 **Tools:** GCC 12.2, gcovr 5.2, `--exclude-unreachable-branches`
 **Scope:** `src/` and `include/` of the four modules. `vendor/` is measured in its own
 repositories.

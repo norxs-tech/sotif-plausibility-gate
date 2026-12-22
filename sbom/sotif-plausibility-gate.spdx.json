@@ -2,10 +2,10 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "sotif-plausibility-gate-0.2.0",
-  "documentNamespace": "https://norxs.com/spdx/sotif-plausibility-gate-0.2.0",
+  "name": "sotif-plausibility-gate-0.2.1",
+  "documentNamespace": "https://norxs.com/spdx/sotif-plausibility-gate-0.2.1",
   "creationInfo": {
-    "created": "2026-12-22T13:24:33Z",
+    "created": "2026-12-22T14:00:54Z",
     "creators": [
       "Organization: norxs Technology LLC",
       "Tool: tools/generate_sbom.py"
@@ -26,12 +26,12 @@
     {
       "name": "sotif-plausibility-gate",
       "SPDXID": "SPDXRef-Package-sotif-plausibility-gate",
-      "versionInfo": "0.2.0",
+      "versionInfo": "0.2.1",
       "supplier": "Organization: norxs Technology LLC",
       "downloadLocation": "https://github.com/norxs-tech/sotif-plausibility-gate",
       "filesAnalyzed": true,
       "packageVerificationCode": {
-        "packageVerificationCodeValue": "866058e79f2f231afdb5f18fbf41b3aa5edb8b49"
+        "packageVerificationCodeValue": "b4dcbf12cc9e309fcd0b720f306139b423eaee31"
       },
       "licenseConcluded": "LicenseRef-norxs-RI-1.0",
       "licenseDeclared": "LicenseRef-norxs-RI-1.0",
@@ -63,9 +63,9 @@
     {
       "name": "autosar-soa-gateway",
       "SPDXID": "SPDXRef-Package-autosar-soa-gateway",
-      "versionInfo": "2.1.0",
+      "versionInfo": "2.1.1",
       "supplier": "Organization: norxs Technology LLC",
-      "downloadLocation": "git+https://github.com/norxs-tech/autosar-soa-gateway.git@3cb987e9934a941c6a2ca1f297e15f0331415f85",
+      "downloadLocation": "git+https://github.com/norxs-tech/autosar-soa-gateway.git@469c7690890bdb265418c9a20da2b44477e1e238",
       "filesAnalyzed": false,
       "licenseConcluded": "LicenseRef-norxs-RI-1.0",
       "licenseDeclared": "LicenseRef-norxs-RI-1.0",
@@ -76,9 +76,9 @@
     {
       "name": "zonal-zero-trust-auth",
       "SPDXID": "SPDXRef-Package-zonal-zero-trust-auth",
-      "versionInfo": "2.0.0",
+      "versionInfo": "2.0.1",
       "supplier": "Organization: norxs Technology LLC",
-      "downloadLocation": "git+https://github.com/norxs-tech/zonal-zero-trust-auth.git@49550e7bf8ba07a840669df0f0d91338cb8033bb",
+      "downloadLocation": "git+https://github.com/norxs-tech/zonal-zero-trust-auth.git@f214427a7980f7679ee770b5c95c91bb04d212fa",
       "filesAnalyzed": false,
       "licenseConcluded": "LicenseRef-norxs-RI-1.0",
       "licenseDeclared": "LicenseRef-norxs-RI-1.0",
@@ -94,11 +94,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "17915e9e532f02598c132e232d12305033064a68"
+          "checksumValue": "ec4c7d591ac46ea2c0afa9c319c63537e4da5ea5"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "f6ead19a27d572e97f263ad07f83cfc0a3f07138ca507490f28e9ee35d4f986c"
+          "checksumValue": "e030c4760024f32b25660a86381472f5c9ae3b7ce3b2433ce01578c2f7849799"
         }
       ],
       "licenseConcluded": "LicenseRef-norxs-RI-1.0",

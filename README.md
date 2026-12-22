@@ -9,17 +9,16 @@ A reference implementation by [norxs Technology LLC](https://www.norxs.com/).
 
 | | |
 |---|---|
-| **Version** | 0.2.0 · [Releases](https://github.com/norxs-tech/sotif-plausibility-gate/releases) · [Changes](CHANGELOG.md) |
+| **Version** | 0.2.1 · [Releases](https://github.com/norxs-tech/sotif-plausibility-gate/releases) · [Changes](CHANGELOG.md) |
 | **Language** | C++14, AUTOSAR C++14 guidelines |
 | **Target** | Cortex-A53 with Linux; post-quantum modules also on the Cortex-M7 |
 | **Designed for** | ISO 21448, ISO/SAE 21434 |
 | **Compliance** | [ISO/IEC 5230 and ISO/IEC 18974](docs/COMPLIANCE.md) |
+| **Part of** | [Zonal E/E reference stack](https://www.norxs.com/capability/zonal#sotif-plausibility-gate), www.norxs.com |
 | **Bill of materials** | [SPDX 2.3](sbom/sotif-plausibility-gate.spdx.json) |
 | **License** | [norxs Reference Implementation License v1.0](LICENSE) |
 
----
-
-## What This Is
+## Overview
 
 Four C++14 modules and one verification harness that extend two other reference
 implementations of norxs:
@@ -38,36 +37,10 @@ The modules have no heap allocation, no exceptions and no third-party dependency
 sources of the two companion repositories that they need are in `vendor/`, each file with
 its commit and SHA-256 value; CI compares them with their repositories.
 
-This is a reference implementation and not a production release. What an integrator has to
-add is listed under [Status and Limitations](#status-and-limitations).
+What an integrator has to add for use in a product is
+listed under [Status and limitations](#status-and-limitations).
 
----
-
-## Where the Modules Sit
-
-```
-  V2X radio          perception domain            zone ECUs
-      │                     │                         │
-┌─────▼─────────────┐ ┌─────▼─────────────┐ ┌─────────▼────────────────┐
-│ V2xNetworkAdapter │ │ SoaServiceManager │ │ HybridAuthGate           │
-│ chain, age, range │ │ (soa-gateway)     │ │ ML-DSA-65 and ECDSA      │
-└─────┬─────────────┘ └─────┬─────────────┘ └─────────┬────────────────┘
-      │ advisory            │ candidate               │ both valid
-      ▼               ┌─────▼────────────────┐ ┌──────▼───────────────┐
-  consumer compares   │ SotifPlausibilityGate│ │ SpdmProtocolEngine   │
-  it with its own     └─────┬──────────┬─────┘ │ (zero-trust-auth)    │
-  sensors                   │ accepted │       └──────────────────────┘
-                            ▼          │ implausible or missing
-                     driving function  │
-                                ┌──────▼────────────────────────────┐
-     state of the sensor ──────►│ SafetyArbitrator (soa-gateway)    │
-     domains                    │ takes the more severe of the two  │
-                                └──────┬────────────────────────────┘
-                                       ▼
-                            Cortex-M7 safety supervisor
-```
-
----
+![Where the modules apply: V2X trust check, plausibility gate and hybrid authentication](docs/img/structure.svg)
 
 ## Verification
 
@@ -86,9 +59,7 @@ The single line without coverage is recorded in
 verification harness are in
 [formal-verification/docs/FINDINGS.md](formal-verification/docs/FINDINGS.md).
 
----
-
-## Status and Limitations
+## Status and limitations
 
 - **Limits of the gate.** The values in `SotifPlausibilityConfig` are examples. ISO 21448
   requires limits that are derived from the function, its operational design domain and
@@ -112,9 +83,7 @@ verification harness are in
 - MC/DC has not been measured. There is no safety case, no independent assessment and no
   certification for this code.
 
----
-
-## Build Instructions
+## Build and test
 
 Requirements: CMake 3.20 or later, Ninja or Make, and a C++14 compiler (CI uses GCC 13 and
 Clang 18). The tests need no test framework.
@@ -151,70 +120,48 @@ python3 tools/check_vendor.py --upstream  # and against the companion repositori
 python3 tools/generate_sbom.py --check    # bill of materials against the source tree
 ```
 
----
+## Documentation
 
-## Repository Structure
+| Document | Content |
+|---|---|
+| [sotif-gate](sotif-gate/) | Module description |
+| [v2x-trust-extension](v2x-trust-extension/) | Module description |
+| [pqc-signature-extension](pqc-signature-extension/) | Module description |
+| [pqc-kem-extension](pqc-kem-extension/) | Module description |
+| [Findings of the harness](formal-verification/docs/FINDINGS.md) | Exhaustive check of the safety arbitrator |
+| [Coverage record](docs/COVERAGE_DEVIATIONS.md) | Lines without coverage and the reason |
+| [Compliance](docs/COMPLIANCE.md) | ISO/IEC 5230, ISO/IEC 18974 |
+| [Changelog](CHANGELOG.md) | Changes of every version |
 
+## Releases
+
+Every release is built by GitHub Actions from a tagged commit whose checks have passed. It
+contains the source archive, the bill of materials, SHA-256 checksums and a signed attestation
+of its origin. To check a download:
+
+```bash
+sha256sum --check SHA256SUMS
+gh attestation verify sotif-plausibility-gate-0.2.1.tar.gz --repo norxs-tech/sotif-plausibility-gate
 ```
-sotif-plausibility-gate/
-├── sotif-gate/               Gate for perception candidates
-├── v2x-trust-extension/      Chain check and network adapter for V2X messages
-├── pqc-signature-extension/  ML-DSA-65 interface and hybrid authentication
-├── pqc-kem-extension/        ML-KEM-768 interface
-├── formal-verification/      Exhaustive check of the safety arbitrator
-├── vendor/                   Copies from the companion repositories, VENDORED.json
-├── support/                  Helpers of the tests
-├── cmake/                    Toolchain files
-├── docs/                     Coverage record, compliance mapping
-├── sbom/                     SPDX 2.3 bill of materials
-├── tools/                    check_vendor.py, generate_sbom.py
-├── .github/                  CI, CodeQL, release, Dependabot, template
-├── CHANGELOG.md · CONTRIBUTING.md · SECURITY.md · NOTICE · LICENSE
-```
 
----
+## Support and security
 
-## Security
-
-Please report vulnerabilities in private, see [SECURITY.md](SECURITY.md).
-
----
-
-## Support
-
-| Subject | Way |
-|---------|-----|
+| Subject | Contact |
+|---|---|
 | Question, defect, proposal | [Issues](https://github.com/norxs-tech/sotif-plausibility-gate/issues) |
-| Vulnerability | In private to security@norxs.com, see [SECURITY.md](SECURITY.md) |
+| Vulnerability | security@norxs.com, in private. See [SECURITY.md](SECURITY.md) |
 | License, integration, work products | contact@norxs.com |
 
 [CONTRIBUTING.md](CONTRIBUTING.md) describes the rules for changes.
 
----
+## License
 
-## License and Commercial Use
+[norxs Reference Implementation License v1.0](LICENSE). The source can be read and evaluated;
+use in a product requires a [commercial license](https://www.norxs.com/licensing).
 
-This reference implementation is published under the
-[norxs Reference Implementation License v1.0](LICENSE). Commercial use requires a separate license
-agreement, see [licensing](https://www.norxs.com/licensing).
+norxs supplies the license together with the work that a vehicle programme needs:
+ISO 21448 work products (triggering conditions, limits, validation target), integration of ML-KEM
+and ML-DSA providers on the target controller, ISO/SAE 21434 and ISO 26262 work products and
+maintenance.
 
-norxs Technology LLC offers:
-
-- Source rights for use in products
-- ISO 21448 work products: triggering conditions, limits, validation target
-- Integration of ML-KEM and ML-DSA providers on the target controller
-- UN R155 / ISO/SAE 21434 cybersecurity work products
-- ISO 26262 safety work products (HARA, FMEA, FTA, DFA)
-- Long-term engineering support and maintenance
-
-**Contact:** [www.norxs.com](https://www.norxs.com/) · contact@norxs.com
-
----
-
-## Standards
-
-AUTOSAR C++14 · ISO 21448 · ISO 26262 · ISO/SAE 21434 · FIPS 203 · FIPS 204 · IEEE 1609.2 · SAE J2735 · SPDX 2.3
-
----
-
-*(c) 2026 norxs Technology LLC. All rights reserved.*
+(c) 2026 norxs Technology LLC

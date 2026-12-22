@@ -1,13 +1,11 @@
-# Compliance Statement — OpenChain ISO/IEC 5230 · ISO/IEC 18974 · NIST CSF
+# Compliance Statement: OpenChain ISO/IEC 5230 · ISO/IEC 18974 · NIST CSF
 
 **Document ID:** SPG-CMP-001
-**Revision:** 0.2.0
+**Revision:** 0.2.1
 **Date:** 2026-12-22
-**Project:** sotif-plausibility-gate v0.2.0
+**Project:** sotif-plausibility-gate v0.2.1
 **Author:** norxs-lab
 **(c) 2026 norxs Technology LLC. All rights reserved.**
-
----
 
 ## 1. Purpose
 
@@ -16,7 +14,7 @@ norxs Technology LLC operates an open source program conformant with
 (security assurance), aligned with the **NIST Cybersecurity Framework**. This document
 shows where the evidence is in this repository.
 
-## 2. OpenChain ISO/IEC 5230 — License Compliance
+## 2. OpenChain ISO/IEC 5230: License Compliance
 
 | Subject | Repository evidence |
 |---|---|
@@ -25,7 +23,7 @@ shows where the evidence is in this repository.
 | Compliance artifacts | [`LICENSE`](../LICENSE), [`NOTICE`](../NOTICE) and the bill of materials are part of the repository |
 | Third-party components | None. `vendor/` holds copies from two repositories of norxs under the same license |
 
-## 3. OpenChain ISO/IEC 18974 — Security Assurance
+## 3. OpenChain ISO/IEC 18974: Security Assurance
 
 | Subject | Repository evidence |
 |---|---|
@@ -59,6 +57,4 @@ ISO/IEC 5230 and ISO/IEC 18974 are specifications for an open source program. Th
 document shows how the repository follows the processes of that program. The mapping to the
 NIST framework is a self-assessment. There is no independent assessment of the code.
 
----
-
-*(c) 2026 norxs Technology LLC. All rights reserved.*
+(c) 2026 norxs Technology LLC

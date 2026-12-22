@@ -7,8 +7,6 @@ This policy covers the sotif-plausibility-gate reference implementation. It foll
 **NIST Cybersecurity Framework**. The mapping is in
 [`docs/COMPLIANCE.md`](docs/COMPLIANCE.md).
 
----
-
 ## Supported Versions
 
 | Version | Supported |
@@ -16,15 +14,13 @@ This policy covers the sotif-plausibility-gate reference implementation. It foll
 | 0.2.x   | Yes |
 | 0.1.x   | No. Please update: version 0.2.0 corrects security defects in three modules, see [CHANGELOG.md](CHANGELOG.md) |
 
----
-
 ## Reporting a Vulnerability
 
 If you discover a security vulnerability in this repository, please report it
-**privately** — do not open a public GitHub issue.
+**privately**. Please do not open a public issue.
 
 - **Email:** security@norxs.com (subject line: `[SECURITY] sotif-plausibility-gate`)
-- **Web:** https://www.norxs.com/ — contact form (select security topic)
+- **Web:** https://www.norxs.com/, contact form (select security topic)
 
 Please include:
 
@@ -41,8 +37,6 @@ Please include:
 | Initial triage and severity assessment (CVSS v3.1) | within 7 business days |
 | Remediation plan or fix for confirmed issues | within 90 days, severity-dependent |
 | Coordinated disclosure | after fix is released, credit given unless anonymity requested |
-
----
 
 ## Scope Notes for This Reference Implementation
 
@@ -62,8 +56,6 @@ message with a broken chain is in scope and very welcome.
 A finding in `vendor/` belongs to the repository that the file comes from. Report it once;
 we correct both.
 
----
-
 ## Security Verification Applied to This Repository
 
 - AddressSanitizer and UndefinedBehaviorSanitizer on all tests, with GCC and Clang
@@ -72,6 +64,4 @@ we correct both.
 - Copies in `vendor/` compared with their repositories, file by file
 - Actions of the workflows pinned to a commit
 
----
-
-*(c) 2026 norxs Technology LLC. All rights reserved.*
+(c) 2026 norxs Technology LLC

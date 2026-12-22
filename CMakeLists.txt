@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LicenseRef-norxs-RI-1.0
 cmake_minimum_required(VERSION 3.20)
-project(sotif_plausibility_gate VERSION 0.2.0 LANGUAGES CXX)
+project(sotif_plausibility_gate VERSION 0.2.1 LANGUAGES CXX)
 # (c) 2026 norxs Technology LLC. All rights reserved.
 
 option(SPG_BUILD_TESTS "Build the tests and the verification harness (host only)" ON)

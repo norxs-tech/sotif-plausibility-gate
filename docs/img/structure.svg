@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="976" height="510" viewBox="0 0 976 510" role="img" aria-labelledby="t d">
+<title id="t">Where the modules apply</title>
+<desc id="d">Three independent paths: V2X messages pass the trust check, driving-command candidates pass the plausibility gate, zone ECUs pass the hybrid authentication. An implausible or missing candidate requests a minimum state from the safety arbitrator.</desc>
+<style>
+.bg{fill:#fff;stroke:#dde2e9}
+.m-t{font:500 14.5px 'IBM Plex Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#10151f}.m-s{font:500 11px 'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.02em;fill:#4a5568}
+.m-l{font:500 11px 'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.04em;fill:#4a5568}.m-l--signal,.m-l--dash{fill:#0869c9}.m-l--safe{fill:#c8261c}
+.m-c{font:500 11px 'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.06em;fill:#4a5568}
+.m-b{fill:#fff;stroke:#c3cbd6;stroke-width:1.3}.m-ours{stroke:#0869c9;stroke-width:1.6}.m-ink{stroke:#10151f}.m-soft{fill:#f6f7f9}.m-red{stroke:#c8261c}
+.m-frame{fill:#f6f7f9;stroke:#c3cbd6;stroke-width:1.2;stroke-dasharray:6 5}.m-bus{fill:#10151f}.m-rule{fill:none;stroke:#dde2e9}
+.m-k{fill:none;stroke:#4a5568;stroke-width:1.5}.m-k--signal{stroke:#0869c9}.m-k--net{stroke:#8f9aab}
+.m-k--dash{stroke:#0869c9;stroke-dasharray:2 5;stroke-linecap:round;stroke-width:2}.m-k--safe{stroke:#c8261c}
+.m-mq{fill:#0869c9}.m-mn{fill:#8f9aab}.m-mr{fill:#c8261c}.m-mp{fill:#10151f}
+.h{font:600 15px 'IBM Plex Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#10151f}.p{font:400 13px 'IBM Plex Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#4a5568}.v{font:500 12px 'IBM Plex Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#10151f}
+</style>
+<rect class="bg" x=".5" y=".5" width="975" height="509" rx="6"/>
+<g transform="translate(28 28)">
+<defs>
+<marker id="f-power" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<path class="m-mp" d="M0 0.4 L8 4 L0 7.6 Z"/></marker>
+<marker id="f-signal" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<path class="m-mq" d="M0 0.4 L8 4 L0 7.6 Z"/></marker>
+<marker id="f-net" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<path class="m-mn" d="M0 0.4 L8 4 L0 7.6 Z"/></marker>
+<marker id="f-dash" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<path class="m-mq" d="M0 0.4 L8 4 L0 7.6 Z"/></marker>
+<marker id="f-safe" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<path class="m-mr" d="M0 0.4 L8 4 L0 7.6 Z"/></marker></defs>
+<path class="m-k m-k--net" d="M125 48 V94" marker-end="url(#f-net)"/>
+<path class="m-k m-k--net" d="M460 48 V94" marker-end="url(#f-net)"/>
+<path class="m-k m-k--net" d="M795 48 V94" marker-end="url(#f-net)"/>
+<path class="m-k m-k--signal" d="M125 160 V214" marker-end="url(#f-signal)"/>
+<path class="m-k m-k--signal" d="M460 160 V214" marker-end="url(#f-signal)"/>
+<path class="m-k m-k--signal" d="M795 160 V214" marker-end="url(#f-signal)"/>
+<path class="m-k m-k--signal" d="M360 280 V367 H250" marker-end="url(#f-signal)"/>
+<path class="m-k m-k--safe" d="M460 280 V334" marker-end="url(#f-safe)"/>
+<path class="m-k m-k--safe" d="M585 367 H670" marker-end="url(#f-safe)"/>
+<rect class="m-b" x="0" y="0" width="250" height="48"/>
+<text class="m-t" x="125" y="29" text-anchor="middle">V2X radio</text>
+<rect class="m-b" x="335" y="0" width="250" height="48"/>
+<text class="m-t" x="460" y="29" text-anchor="middle">Perception computer</text>
+<rect class="m-b" x="670" y="0" width="250" height="48"/>
+<text class="m-t" x="795" y="29" text-anchor="middle">Zone ECUs</text>
+<rect class="m-b m-ours" x="0" y="94" width="250" height="66"/>
+<text class="m-t" x="125" y="123.5" text-anchor="middle">V2xNetworkAdapter</text>
+<text class="m-s" x="125" y="140.5" text-anchor="middle">chain, age, value range</text>
+<rect class="m-b m-soft" x="335" y="94" width="250" height="66"/>
+<text class="m-t" x="460" y="123.5" text-anchor="middle">SoaServiceManager</text>
+<text class="m-s" x="460" y="140.5" text-anchor="middle">autosar-soa-gateway</text>
+<rect class="m-b m-ours" x="670" y="94" width="250" height="66"/>
+<text class="m-t" x="795" y="123.5" text-anchor="middle">HybridAuthGate</text>
+<text class="m-s" x="795" y="140.5" text-anchor="middle">ML-DSA-65 and ECDSA-P256</text>
+<rect class="m-b" x="0" y="214" width="250" height="66"/>
+<text class="m-t" x="125" y="243.5" text-anchor="middle">Consumer</text>
+<text class="m-s" x="125" y="260.5" text-anchor="middle">compares with own sensors</text>
+<rect class="m-b m-ours" x="335" y="214" width="250" height="66"/>
+<text class="m-t" x="460" y="243.5" text-anchor="middle">SotifPlausibilityGate</text>
+<text class="m-s" x="460" y="260.5" text-anchor="middle">limits, order, age</text>
+<rect class="m-b m-soft" x="670" y="214" width="250" height="66"/>
+<text class="m-t" x="795" y="243.5" text-anchor="middle">SpdmProtocolEngine</text>
+<text class="m-s" x="795" y="260.5" text-anchor="middle">zonal-zero-trust-auth</text>
+<rect class="m-b" x="0" y="334" width="250" height="66"/>
+<text class="m-t" x="125" y="372" text-anchor="middle">Driving function</text>
+<rect class="m-b m-soft" x="400" y="334" width="185" height="66"/>
+<text class="m-t" x="492.5" y="363.5" text-anchor="middle">SafetyArbitrator</text>
+<text class="m-s" x="492.5" y="380.5" text-anchor="middle">autosar-soa-gateway</text>
+<rect class="m-b" x="670" y="334" width="250" height="66"/>
+<text class="m-t" x="795" y="363.5" text-anchor="middle">Safety supervisor</text>
+<text class="m-s" x="795" y="380.5" text-anchor="middle">Cortex-M7</text>
+<text class="m-l m-l--signal" x="134" y="191">advisory</text>
+<text class="m-l m-l--signal" x="469" y="191">candidate</text>
+<text class="m-l m-l--signal" x="804" y="191">both valid</text>
+<text class="m-l m-l--signal" x="305" y="359" text-anchor="middle">accepted</text>
+<text class="m-l m-l--safe" x="469" y="311">implausible, missing</text>
+<path class="m-rule" d="M0 428 H920"/>
+<rect class="m-b m-ours" x="1" y="439" width="22" height="13"/>
+<text class="m-c" x="32" y="450">Implemented here</text>
+<path class="m-k m-k--signal" d="M194.128 446 H220.128"/>
+<text class="m-c" x="229.128" y="450">Data and calls</text>
+<path class="m-k m-k--net" d="M375.24 446 H401.24"/>
+<text class="m-c" x="410.24" y="450">Network</text>
+<path class="m-k m-k--safe" d="M500.296 446 H526.296"/>
+<text class="m-c" x="535.296" y="450">Safety path</text>
+</g>
+</svg>
