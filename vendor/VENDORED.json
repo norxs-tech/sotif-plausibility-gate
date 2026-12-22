@@ -1,0 +1,26 @@
+{
+  "autosar-soa-gateway": {
+    "repository": "https://github.com/norxs-tech/autosar-soa-gateway",
+    "version": "2.1.0",
+    "commit": "3cb987e9934a941c6a2ca1f297e15f0331415f85",
+    "files": {
+      "include/IpcBridge.hpp": "2214fd0048e017811706a3b445cdf26e96c37d33d7507bb71830037b8e882d61",
+      "include/NetworkAdapter.hpp": "cca551def4744f71eed90f844c080b5f05c058382a111a8504079b630fbd36f4",
+      "include/SafetyArbitrator.hpp": "33ee1efd0afa4ff97a587d5e37e60efe28f87081d8a474b98c7032ee774cc2d7",
+      "include/SoaServiceManager.hpp": "52bca8e33ddd55841c137273939dc95fca4913da15d135b5a43d7ebcf2d557b2",
+      "src/IpcBridge.cpp": "c51ee57e8d2428a79d8a4e707a36c5f18bdd560a2a6c8f4420469d882e832b01",
+      "src/SafetyArbitrator.cpp": "6c386a749099fa6e01fbb7fb734cadc83d0c30db7aa4e2a5d57ee3c15d46d120"
+    }
+  },
+  "zonal-zero-trust-auth": {
+    "repository": "https://github.com/norxs-tech/zonal-zero-trust-auth",
+    "version": "2.0.0",
+    "commit": "49550e7bf8ba07a840669df0f0d91338cb8033bb",
+    "files": {
+      "include/zzta/CryptoPlatformInterface.hpp": "28c63bbed9fa5d1c6d10353844b538ec59e7be66002c94bb3d2099667e906d9d",
+      "include/zzta/SpdmProtocolEngine.hpp": "7afa86fd8e1c8f4bccaf62aadd4ce35ca5496f8a4cab665c88f2b15ef5c335db",
+      "src/CryptoPlatformInterface.cpp": "66795be8c889d97e5be3d72bc60e3fd50361fa7760799f2a9f7bfbcb3f20bdf4",
+      "src/SpdmProtocolEngine.cpp": "2d14dce1e0235fcc48a53155cba2bfb5921751c18ee2cc5962c0daf9ebec2c9b"
+    }
+  }
+}

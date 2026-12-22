@@ -1,0 +1,11 @@
+build/
+build-*/
+.cache/
+*.o
+*.a
+*.su
+*.gcno
+*.gcda
+*.gcov
+__pycache__/
+.DS_Store

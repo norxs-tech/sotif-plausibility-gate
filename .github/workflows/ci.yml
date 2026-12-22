@@ -1,0 +1,206 @@
+# SPDX-License-Identifier: LicenseRef-norxs-RI-1.0
+# norxs Technology LLC, sotif-plausibility-gate
+# (c) 2026 norxs Technology LLC. All rights reserved.
+
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+env:
+  CMAKE_BUILD_PARALLEL_LEVEL: 4
+
+jobs:
+  build-and-test:
+    name: Build and Test (${{ matrix.compiler }}, ASan + UBSan)
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - compiler: gcc
+            cxx: g++-13
+          - compiler: clang
+            cxx: clang++-18
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends cmake ninja-build g++-13 clang-18
+
+      - name: Build
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DSPG_SANITIZE=ON
+          cmake --build build
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure --timeout 60
+
+  coverage:
+    name: Coverage (lines 95 %, branches 90 %)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends cmake ninja-build g++-13 gcovr
+
+      - name: Build and test with coverage
+        env:
+          CXX: g++-13
+        run: |
+          cmake -B build-cov -G Ninja -DCMAKE_BUILD_TYPE=Debug -DSPG_COVERAGE=ON
+          cmake --build build-cov
+          ctest --test-dir build-cov --output-on-failure --timeout 60
+
+      - name: Report and limits
+        run: |
+          gcovr --root . \
+            --filter '(sotif-gate|pqc-kem-extension|pqc-signature-extension|v2x-trust-extension)/(src|include)/' \
+            --gcov-executable gcov-13 \
+            --exclude-unreachable-branches \
+            --print-summary \
+            --html-details build-cov/coverage.html \
+            --fail-under-line 95 \
+            --fail-under-branch 90 \
+            build-cov
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-report
+          path: build-cov/coverage*
+          retention-days: 30
+
+  target-build:
+    name: Target Build (${{ matrix.target }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: Cortex-A53
+            file: cmake/Toolchain-A53.cmake
+            packages: g++-aarch64-linux-gnu
+            libraries: sotif_gate v2x_trust pqc_kem pqc_signature
+          - target: Cortex-M7
+            file: cmake/Toolchain-M7.cmake
+            packages: gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib
+            libraries: pqc_kem pqc_signature
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install cross compiler
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends cmake ninja-build ${{ matrix.packages }}
+
+      - name: Build
+        run: |
+          cmake -B build -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE=${{ matrix.file }} \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_FLAGS=-fstack-usage \
+            -DSPG_BUILD_TESTS=OFF
+          cmake --build build --target ${{ matrix.libraries }}
+
+      - name: Stack frames of at most 1024 bytes
+        run: |
+          files=$(find build -name '*.su')
+          test -n "$files"
+          cat $files | sort -t "$(printf '\t')" -k2,2 -rn | head -10
+          cat $files | awk -F'\t' '$2 > 1024 { print; bad = 1 } END { exit bad }'
+
+  static-analysis:
+    name: Static Analysis (clang-tidy, cppcheck)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends cmake ninja-build g++ clang-tidy-18 cppcheck
+
+      - name: clang-tidy
+        run: |
+          cmake -B build -G Ninja -DSPG_BUILD_TESTS=OFF
+          for file in */src/*.cpp; do
+            clang-tidy-18 --quiet -p build "$file"
+          done
+
+      - name: cppcheck
+        run: |
+          cppcheck \
+            --enable=all \
+            --std=c++14 \
+            --language=c++ \
+            --suppress=missingIncludeSystem \
+            --suppress=unusedFunction \
+            --suppress=checkersReport \
+            --suppress='*:vendor/*' \
+            --error-exitcode=1 \
+            --inline-suppr \
+            -I sotif-gate/include -I pqc-kem-extension/include \
+            -I pqc-signature-extension/include -I v2x-trust-extension/include \
+            -I vendor/autosar-soa-gateway/include -I vendor/zonal-zero-trust-auth/include \
+            sotif-gate/src pqc-kem-extension/src pqc-signature-extension/src \
+            v2x-trust-extension/src formal-verification/harness
+
+  supply-chain:
+    name: Pattern Scan and Supply Chain
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Copies in vendor/ are identical to their repositories
+        run: python3 tools/check_vendor.py --upstream
+
+      - name: Bill of materials matches the source tree
+        run: python3 tools/generate_sbom.py --check
+
+      - name: No heap, exceptions or dynamic containers in the modules
+        run: |
+          files=$(find sotif-gate pqc-kem-extension pqc-signature-extension v2x-trust-extension \
+                  -path '*/tests' -prune -o -name '*.[ch]pp' -print)
+          test -n "$files"
+          bad=0
+          for f in $files; do
+            if gcc -fpreprocessed -dD -E -P -x c++ "$f" 2>/dev/null |
+                 grep -nE '\b(new|malloc|calloc|free|throw|try|catch)\b|std::(vector|string|map|function|unique_ptr|shared_ptr|mutex)\b'; then
+              echo "forbidden construct: $f"; bad=1
+            fi
+          done
+          exit $bad
+
+      - name: File headers
+        run: |
+          bad=0
+          for f in $(git ls-files '*.cpp' '*.hpp' ':!vendor'); do
+            for tag in 'SPDX-License-Identifier: LicenseRef-norxs-RI-1.0' '@file' '@brief' '@project' '@standards' 'norxs Technology LLC'; do
+              grep -q "$tag" "$f" || { echo "missing $tag: $f"; bad=1; }
+            done
+          done
+          exit $bad
+
+      - name: Actions are pinned to a commit
+        run: |
+          if grep -rnE '^\s*(- )?uses:' .github/workflows | grep -vE '@[0-9a-f]{40}( |$)'; then exit 1; fi

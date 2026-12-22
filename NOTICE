@@ -1,0 +1,49 @@
+NOTICE — sotif-plausibility-gate
+norxs Technology LLC | (c) 2026 | https://norxs.com
+
+================================================================================
+LICENSE OF THIS REPOSITORY
+================================================================================
+
+All source code, documentation, build scripts, and CI configuration in this
+repository are licensed under the norxs Reference Implementation License v1.0
+(see LICENSE). SPDX identifier used throughout this repository:
+
+    LicenseRef-norxs-RI-1.0
+
+================================================================================
+COMPONENTS
+================================================================================
+
+This repository contains no third-party source code and fetches none at build
+time.
+
+The directory vendor/ holds unmodified copies of files from two repositories of
+norxs Technology LLC, under the same license:
+
+    autosar-soa-gateway      https://github.com/norxs-tech/autosar-soa-gateway
+    zonal-zero-trust-auth    https://github.com/norxs-tech/zonal-zero-trust-auth
+
+Version, commit and SHA-256 value of every file: vendor/VENDORED.json
+
+Build-environment toolchains (GCC, Clang, arm-none-eabi-gcc, newlib, CMake,
+Ninja, cppcheck, clang-tidy, gcovr) are used as tools and are neither modified
+nor redistributed by this repository.
+
+================================================================================
+MACHINE-READABLE INVENTORY
+================================================================================
+
+SPDX 2.3 Software Bill of Materials:
+
+    sbom/sotif-plausibility-gate.spdx.json
+
+================================================================================
+OPEN SOURCE COMPLIANCE CONTACT (OpenChain ISO/IEC 5230)
+================================================================================
+
+License inquiries, component requests, and FOSS compliance questions:
+
+    Email : contact@norxs.com
+    Subject line: [OSS-COMPLIANCE] sotif-plausibility-gate
+    Web   : https://www.norxs.com/
