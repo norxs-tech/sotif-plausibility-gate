@@ -4,10 +4,15 @@ Thank you for your interest in contributing. The rules below apply to every chan
 
 ## License Agreement
 
-By submitting a pull request, you agree that your contribution is made under the
-**norxs Reference Implementation License v1.0** (see `LICENSE`) and that you grant
-norxs Technology LLC a perpetual, irrevocable, royalty-free license to use, modify,
-and redistribute your contribution as part of this project.
+By submitting a pull request, you agree to two licenses for your contribution:
+
+1. Everybody receives it under the **norxs Reference Implementation License v1.0** (see `LICENSE`).
+2. norxs Technology LLC receives a perpetual, worldwide, irrevocable, royalty-free license to use,
+   modify, sublicense and distribute it under other terms as well, including those of a commercial
+   license.
+
+You keep the copyright. Submit your own work only. If your employer holds rights to the code you
+write, you need its permission first.
 
 ## Coding Standard
 
@@ -39,7 +44,7 @@ The code follows AUTOSAR C++14. CI checks these rules for the modules:
 
 ## Files under `vendor/`
 
-They are copies from [autosar-soa-gateway](https://github.com/norxs-tech/autosar-soa-gateway) and
+They are copies from [vehicle-soa-gateway](https://github.com/norxs-tech/vehicle-soa-gateway) and
 [zonal-zero-trust-auth](https://github.com/norxs-tech/zonal-zero-trust-auth). A correction belongs
 into those repositories. `python3 tools/check_vendor.py --update NAME PATH` then takes the new
 state over, and CI compares the copies with their origin.
@@ -47,7 +52,8 @@ state over, and CI compares the copies with their origin.
 ## Tests
 
 - Every change of the behaviour comes with a test that fails without the change.
-- Coverage: at least 95 % of the lines and 90 % of the branches. CI checks both.
+- Coverage: at least 95 % of the lines and 90 % of the branches, and MC/DC for every condition that
+  is not listed in `docs/COVERAGE_DEVIATIONS.md`. CI checks all three.
 - The harness in `formal-verification/` has to pass for every combination of its inputs.
 
 ```bash

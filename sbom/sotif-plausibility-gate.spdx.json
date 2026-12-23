@@ -2,10 +2,10 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "sotif-plausibility-gate-0.2.1",
-  "documentNamespace": "https://norxs.com/spdx/sotif-plausibility-gate-0.2.1",
+  "name": "sotif-plausibility-gate-0.3.2",
+  "documentNamespace": "https://norxs.com/spdx/sotif-plausibility-gate-0.3.2",
   "creationInfo": {
-    "created": "2026-12-22T14:00:54Z",
+    "created": "2026-12-23T23:57:32Z",
     "creators": [
       "Organization: norxs Technology LLC",
       "Tool: tools/generate_sbom.py"
@@ -26,12 +26,12 @@
     {
       "name": "sotif-plausibility-gate",
       "SPDXID": "SPDXRef-Package-sotif-plausibility-gate",
-      "versionInfo": "0.2.1",
+      "versionInfo": "0.3.2",
       "supplier": "Organization: norxs Technology LLC",
       "downloadLocation": "https://github.com/norxs-tech/sotif-plausibility-gate",
       "filesAnalyzed": true,
       "packageVerificationCode": {
-        "packageVerificationCodeValue": "b4dcbf12cc9e309fcd0b720f306139b423eaee31"
+        "packageVerificationCodeValue": "69f475afe9a8c98cf84e1a661015daba82b21938"
       },
       "licenseConcluded": "LicenseRef-norxs-RI-1.0",
       "licenseDeclared": "LicenseRef-norxs-RI-1.0",
@@ -61,24 +61,24 @@
       ]
     },
     {
-      "name": "autosar-soa-gateway",
-      "SPDXID": "SPDXRef-Package-autosar-soa-gateway",
-      "versionInfo": "2.1.1",
+      "name": "vehicle-soa-gateway",
+      "SPDXID": "SPDXRef-Package-vehicle-soa-gateway",
+      "versionInfo": "2.2.2",
       "supplier": "Organization: norxs Technology LLC",
-      "downloadLocation": "git+https://github.com/norxs-tech/autosar-soa-gateway.git@469c7690890bdb265418c9a20da2b44477e1e238",
+      "downloadLocation": "git+https://github.com/norxs-tech/vehicle-soa-gateway.git@22dd0be7ff3c1718480274e930cf72f32b0f3645",
       "filesAnalyzed": false,
       "licenseConcluded": "LicenseRef-norxs-RI-1.0",
       "licenseDeclared": "LicenseRef-norxs-RI-1.0",
       "copyrightText": "Copyright (c) 2026 norxs Technology LLC. All rights reserved.",
       "primaryPackagePurpose": "LIBRARY",
-      "comment": "Unmodified copy of 6 files in vendor/autosar-soa-gateway. The repository has its own SBOM."
+      "comment": "Unmodified copy of 6 files in vendor/vehicle-soa-gateway. The repository has its own SBOM."
     },
     {
       "name": "zonal-zero-trust-auth",
       "SPDXID": "SPDXRef-Package-zonal-zero-trust-auth",
-      "versionInfo": "2.0.1",
+      "versionInfo": "2.1.2",
       "supplier": "Organization: norxs Technology LLC",
-      "downloadLocation": "git+https://github.com/norxs-tech/zonal-zero-trust-auth.git@f214427a7980f7679ee770b5c95c91bb04d212fa",
+      "downloadLocation": "git+https://github.com/norxs-tech/zonal-zero-trust-auth.git@71a05de969fa8f481d6e5bfc394ff3247e41cbea",
       "filesAnalyzed": false,
       "licenseConcluded": "LicenseRef-norxs-RI-1.0",
       "licenseDeclared": "LicenseRef-norxs-RI-1.0",
@@ -94,11 +94,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "ec4c7d591ac46ea2c0afa9c319c63537e4da5ea5"
+          "checksumValue": "4e0ea0a1459574d47829d9a48d46a368cea82f39"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "e030c4760024f32b25660a86381472f5c9ae3b7ce3b2433ce01578c2f7849799"
+          "checksumValue": "2b1431419fd8894f74f91b6bf923cd29848028b0ebc94cb7cb22327e7e00c67d"
         }
       ],
       "licenseConcluded": "LicenseRef-norxs-RI-1.0",
@@ -354,7 +354,7 @@
     {
       "spdxElementId": "SPDXRef-Package-sotif-plausibility-gate",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-autosar-soa-gateway"
+      "relatedSpdxElement": "SPDXRef-Package-vehicle-soa-gateway"
     },
     {
       "spdxElementId": "SPDXRef-Package-sotif-plausibility-gate",

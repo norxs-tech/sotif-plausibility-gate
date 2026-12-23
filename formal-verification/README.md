@@ -1,6 +1,6 @@
 # formal-verification
 
-A harness that runs `SafetyArbitrator` of autosar-soa-gateway through every combination of
+A harness that runs `SafetyArbitrator` of vehicle-soa-gateway through every combination of
 its discrete inputs and checks seven properties. It links the source files of the
 arbitrator and uses their public interface; there is no separate model that could differ
 from the code.
@@ -29,7 +29,7 @@ The findings are in [docs/FINDINGS.md](docs/FINDINGS.md).
 
 - Behaviour over time: the threshold for repeated faults of a mandatory domain, the
   timeout of silent domains and the repetition of an undelivered command. These are
-  covered by the unit tests of autosar-soa-gateway.
+  covered by the unit tests of vehicle-soa-gateway.
 - Whether the fallback table is right for a vehicle. That is a result of its hazard
   analysis.
 - `SwcSafetyArbitrator` on the Cortex-M7 (repository safety-supervisor).

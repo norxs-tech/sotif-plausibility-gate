@@ -1,9 +1,9 @@
 # Compliance Statement: OpenChain ISO/IEC 5230 · ISO/IEC 18974 · NIST CSF
 
 **Document ID:** SPG-CMP-001
-**Revision:** 0.2.1
-**Date:** 2026-12-22
-**Project:** sotif-plausibility-gate v0.2.1
+**Revision:** 0.3.2
+**Date:** 2026-12-24
+**Project:** sotif-plausibility-gate v0.3.2
 **Author:** norxs-lab
 **(c) 2026 norxs Technology LLC. All rights reserved.**
 

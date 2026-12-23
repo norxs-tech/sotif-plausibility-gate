@@ -3,6 +3,23 @@
 All notable changes are listed here. The versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.2] - 2026-12-24
+
+### Added
+
+- `tools/check_mcdc.py` and the CI job `mcdc`: MC/DC with GCC 14, 45 of 45 conditions, open decision in
+  `docs/COVERAGE_DEVIATIONS.md`.
+
+### Changed
+
+- The repository autosar-soa-gateway is called vehicle-soa-gateway now.
+- Terms for contributions in `CONTRIBUTING.md`: norxs may also pass contributions on under other
+  terms, including those of a commercial license.
+- `NOTICE`: trademarks, and the rights of others that the license does not cover.
+- `vendor/`: the files are those of vehicle-soa-gateway 2.2.2 and zonal-zero-trust-auth 2.1.2, unchanged
+  since version 0.2.1.
+- The release workflow can also be started by hand; it then creates the tag of the version.
+
 ## [0.2.1] - 2026-12-22
 
 - Documents revised, drawing of the structure added. Copies of autosar-soa-gateway 2.1.1 and

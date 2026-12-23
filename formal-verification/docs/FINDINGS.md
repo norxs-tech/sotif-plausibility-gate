@@ -1,6 +1,6 @@
 # Findings: Safety Arbitrator
 
-**Subject:** `SafetyArbitrator` of autosar-soa-gateway, copy in `vendor/` (version 2.1.1)
+**Subject:** `SafetyArbitrator` of vehicle-soa-gateway, copy in `vendor/` (version 2.1.1)
 **Method:** enumeration of all combinations of failed domains and external requests, see
 [README.md](../README.md)
 **Date:** 2026-12-22
@@ -8,8 +8,8 @@
 | ID | Finding | Status |
 |---|---|---|
 | F-01 | V2X and ultrasonic faults have no influence on the state | Confirmed, intended |
-| F-02 | A second failed sensor could lead to a less severe state | Corrected in autosar-soa-gateway |
-| F-03 | The emergency stop could not be reached | Corrected in autosar-soa-gateway 2.0.0 |
+| F-02 | A second failed sensor could lead to a less severe state | Corrected in vehicle-soa-gateway |
+| F-03 | The emergency stop could not be reached | Corrected in vehicle-soa-gateway 2.0.0 |
 | F-04 | A degraded domain has no influence on the state | Confirmed, decision of the project |
 
 ## F-01: V2X and ultrasonic faults have no influence
@@ -48,7 +48,7 @@ minimal risk condition, as lidar and radar do, is a result of the hazard analysi
 ## F-03: The emergency stop could not be reached
 
 The documentation named E2E errors and internal invariants as triggers for
-`kEmergencyStop`, and no code led to that state. Version 2.0.0 of autosar-soa-gateway has
+`kEmergencyStop`, and no code led to that state. Version 2.0.0 of vehicle-soa-gateway has
 `ReportIntegrityViolation()` for it. The harness confirms that the stop comes from an
 integrity violation only, that it is reached from every one of the 896 combinations, and
 that a later request or a recovered sensor does not release it (P6).

@@ -3,7 +3,7 @@
  * =====================================================================================
  * @file        test_SotifPlausibilityGate.cpp
  * @brief       Tests of the plausibility gate together with SafetyArbitrator and
- *              IpcBridge of autosar-soa-gateway.
+ *              IpcBridge of vehicle-soa-gateway.
  * @project     sotif-plausibility-gate
  * @standards   AUTOSAR C++14, ISO 21448 (SOTIF)
  * @author      norxs-lab

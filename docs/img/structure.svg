@@ -46,7 +46,7 @@
 <text class="m-s" x="125" y="140.5" text-anchor="middle">chain, age, value range</text>
 <rect class="m-b m-soft" x="335" y="94" width="250" height="66"/>
 <text class="m-t" x="460" y="123.5" text-anchor="middle">SoaServiceManager</text>
-<text class="m-s" x="460" y="140.5" text-anchor="middle">autosar-soa-gateway</text>
+<text class="m-s" x="460" y="140.5" text-anchor="middle">vehicle-soa-gateway</text>
 <rect class="m-b m-ours" x="670" y="94" width="250" height="66"/>
 <text class="m-t" x="795" y="123.5" text-anchor="middle">HybridAuthGate</text>
 <text class="m-s" x="795" y="140.5" text-anchor="middle">ML-DSA-65 and ECDSA-P256</text>
@@ -63,7 +63,7 @@
 <text class="m-t" x="125" y="372" text-anchor="middle">Driving function</text>
 <rect class="m-b m-soft" x="400" y="334" width="185" height="66"/>
 <text class="m-t" x="492.5" y="363.5" text-anchor="middle">SafetyArbitrator</text>
-<text class="m-s" x="492.5" y="380.5" text-anchor="middle">autosar-soa-gateway</text>
+<text class="m-s" x="492.5" y="380.5" text-anchor="middle">vehicle-soa-gateway</text>
 <rect class="m-b" x="670" y="334" width="250" height="66"/>
 <text class="m-t" x="795" y="363.5" text-anchor="middle">Safety supervisor</text>
 <text class="m-s" x="795" y="380.5" text-anchor="middle">Cortex-M7</text>

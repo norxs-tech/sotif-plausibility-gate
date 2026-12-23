@@ -3,7 +3,7 @@
 `SotifPlausibilityGate` checks the driving-command candidates of a perception function
 before they are used.
 
-`SafetyArbitrator` of autosar-soa-gateway reacts to failed sensor domains and checks
+`SafetyArbitrator` of vehicle-soa-gateway reacts to failed sensor domains and checks
 commands against fixed physical limits. ISO 21448 (SOTIF) is about a different case: every
 sensor domain is healthy, every value is within its limits, and the output is wrong
 because of an insufficiency of the function. The gate covers a part of that case with

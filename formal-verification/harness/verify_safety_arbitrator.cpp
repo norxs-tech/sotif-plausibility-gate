@@ -3,7 +3,7 @@
  * =====================================================================================
  * @file        verify_safety_arbitrator.cpp
  * @brief       Exhaustive check of the degradation matrix of SafetyArbitrator
- *              (autosar-soa-gateway).
+ *              (vehicle-soa-gateway).
  *
  *              Without a mandatory domain the state that the arbitrator commands is a
  *              function of the failed sensor domains, the request of an external monitor

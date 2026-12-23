@@ -1,8 +1,8 @@
 {
-  "autosar-soa-gateway": {
-    "repository": "https://github.com/norxs-tech/autosar-soa-gateway",
-    "version": "2.1.1",
-    "commit": "469c7690890bdb265418c9a20da2b44477e1e238",
+  "vehicle-soa-gateway": {
+    "repository": "https://github.com/norxs-tech/vehicle-soa-gateway",
+    "version": "2.2.2",
+    "commit": "22dd0be7ff3c1718480274e930cf72f32b0f3645",
     "files": {
       "include/IpcBridge.hpp": "232ffc6198fcb28c8765caf7e2a65496e7246601d7a683a05652844ff718eabb",
       "include/NetworkAdapter.hpp": "ef594fba23044aa88bee30cc33c2f32e87c38603e72318b58035ff09f43e2117",
@@ -14,8 +14,8 @@
   },
   "zonal-zero-trust-auth": {
     "repository": "https://github.com/norxs-tech/zonal-zero-trust-auth",
-    "version": "2.0.1",
-    "commit": "f214427a7980f7679ee770b5c95c91bb04d212fa",
+    "version": "2.1.2",
+    "commit": "71a05de969fa8f481d6e5bfc394ff3247e41cbea",
     "files": {
       "include/zzta/CryptoPlatformInterface.hpp": "5d471e12caa988d3c468113d48d3e2066576fb7850d99290892db4374ac98f9a",
       "include/zzta/SpdmProtocolEngine.hpp": "b60881b61006d50d8128efc763a6c3e469b6ad53376acae3f76b160f133e7005",

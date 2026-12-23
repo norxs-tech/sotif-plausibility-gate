@@ -9,7 +9,7 @@ A reference implementation by [norxs Technology LLC](https://www.norxs.com/).
 
 | | |
 |---|---|
-| **Version** | 0.2.1 · [Releases](https://github.com/norxs-tech/sotif-plausibility-gate/releases) · [Changes](CHANGELOG.md) |
+| **Version** | 0.3.2 · [Releases](https://github.com/norxs-tech/sotif-plausibility-gate/releases) · [Changes](CHANGELOG.md) |
 | **Language** | C++14, AUTOSAR C++14 guidelines |
 | **Target** | Cortex-A53 with Linux; post-quantum modules also on the Cortex-M7 |
 | **Designed for** | ISO 21448, ISO/SAE 21434 |
@@ -22,16 +22,16 @@ A reference implementation by [norxs Technology LLC](https://www.norxs.com/).
 
 Four C++14 modules and one verification harness that extend two other reference
 implementations of norxs:
-[autosar-soa-gateway](https://github.com/norxs-tech/autosar-soa-gateway) and
+[vehicle-soa-gateway](https://github.com/norxs-tech/vehicle-soa-gateway) and
 [zonal-zero-trust-auth](https://github.com/norxs-tech/zonal-zero-trust-auth).
 
 | Module | Purpose | Extends |
 |---|---|---|
-| [**sotif-gate**](sotif-gate/) | Checks the driving-command candidates of a perception function before they are used, and restricts the vehicle through the safety arbitrator when a candidate is implausible or missing | autosar-soa-gateway |
-| [**v2x-trust-extension**](v2x-trust-extension/) | Checks certificate chain, age and value ranges of received V2X messages | autosar-soa-gateway, zonal-zero-trust-auth |
+| [**sotif-gate**](sotif-gate/) | Checks the driving-command candidates of a perception function before they are used, and restricts the vehicle through the safety arbitrator when a candidate is implausible or missing | vehicle-soa-gateway |
+| [**v2x-trust-extension**](v2x-trust-extension/) | Checks certificate chain, age and value ranges of received V2X messages | vehicle-soa-gateway, zonal-zero-trust-auth |
 | [**pqc-signature-extension**](pqc-signature-extension/) | Hybrid authentication: a node needs a valid ECDSA-P256 signature and a valid ML-DSA-65 signature | zonal-zero-trust-auth |
 | [**pqc-kem-extension**](pqc-kem-extension/) | Platform interface for ML-KEM-768 | zonal-zero-trust-auth |
-| [**formal-verification**](formal-verification/) | Runs the safety arbitrator through every combination of failed sensor domains and external requests | autosar-soa-gateway |
+| [**formal-verification**](formal-verification/) | Runs the safety arbitrator through every combination of failed sensor domains and external requests | vehicle-soa-gateway |
 
 The modules have no heap allocation, no exceptions and no third-party dependency. The
 sources of the two companion repositories that they need are in `vendor/`, each file with
@@ -49,6 +49,7 @@ listed under [Status and limitations](#status-and-limitations).
 | Unit tests (ASan and UBSan, GCC and Clang) | **55 of 55 passed** |
 | Safety arbitrator, 128 combinations of failed domains × 7 requests | **896 runs, 7 properties hold** |
 | Line / function / branch coverage of the modules | **99.7 % / 100 % / 99.5 %** (gcovr) |
+| MC/DC | **45 of 45** conditions in decisions with several conditions; of the decisions with one condition, 48 of 49 have been true and false. The [coverage record](docs/COVERAGE_DEVIATIONS.md) gives the reason for the other one |
 | Mutation check: 37 deliberate faults in the four modules | 37 found by the tests |
 | cppcheck (`--enable=all`) | 0 findings |
 | Largest stack frame, Cortex-A53, GCC 12.2, `-Os` | 576 bytes |
@@ -80,8 +81,8 @@ verification harness are in
 - **Content of V2X messages.** A valid signature shows who has sent a message. Whether the
   position and speed in it are true is for the consumer to check with its own sensors.
 - **Threads.** The classes are not thread-safe except for the counters of the gate.
-- MC/DC has not been measured. There is no safety case, no independent assessment and no
-  certification for this code.
+- Coverage and MC/DC are measured on the host with tools that are not qualified. There is no
+  safety case, no independent assessment and no certification for this code.
 
 ## Build and test
 
@@ -141,7 +142,7 @@ of its origin. To check a download:
 
 ```bash
 sha256sum --check SHA256SUMS
-gh attestation verify sotif-plausibility-gate-0.2.1.tar.gz --repo norxs-tech/sotif-plausibility-gate
+gh attestation verify sotif-plausibility-gate-0.3.2.tar.gz --repo norxs-tech/sotif-plausibility-gate
 ```
 
 ## Support and security
