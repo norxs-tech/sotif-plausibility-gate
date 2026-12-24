@@ -5,7 +5,7 @@
   "name": "sotif-plausibility-gate-0.3.2",
   "documentNamespace": "https://norxs.com/spdx/sotif-plausibility-gate-0.3.2",
   "creationInfo": {
-    "created": "2026-12-23T23:57:32Z",
+    "created": "2026-12-24T21:39:41Z",
     "creators": [
       "Organization: norxs Technology LLC",
       "Tool: tools/generate_sbom.py"
@@ -65,7 +65,7 @@
       "SPDXID": "SPDXRef-Package-vehicle-soa-gateway",
       "versionInfo": "2.2.2",
       "supplier": "Organization: norxs Technology LLC",
-      "downloadLocation": "git+https://github.com/norxs-tech/vehicle-soa-gateway.git@22dd0be7ff3c1718480274e930cf72f32b0f3645",
+      "downloadLocation": "git+https://github.com/norxs-tech/vehicle-soa-gateway.git@c681b5f3464bd3403b0bd0a50456080d56e8ca12",
       "filesAnalyzed": false,
       "licenseConcluded": "LicenseRef-norxs-RI-1.0",
       "licenseDeclared": "LicenseRef-norxs-RI-1.0",
@@ -78,7 +78,7 @@
       "SPDXID": "SPDXRef-Package-zonal-zero-trust-auth",
       "versionInfo": "2.1.2",
       "supplier": "Organization: norxs Technology LLC",
-      "downloadLocation": "git+https://github.com/norxs-tech/zonal-zero-trust-auth.git@71a05de969fa8f481d6e5bfc394ff3247e41cbea",
+      "downloadLocation": "git+https://github.com/norxs-tech/zonal-zero-trust-auth.git@9766054959e4aa65796f7338cba23129a4db72d8",
       "filesAnalyzed": false,
       "licenseConcluded": "LicenseRef-norxs-RI-1.0",
       "licenseDeclared": "LicenseRef-norxs-RI-1.0",
