@@ -1,0 +1,26 @@
+{
+  "vehicle-soa-gateway": {
+    "repository": "https://github.com/norxs-tech/vehicle-soa-gateway",
+    "version": "2.2.6",
+    "commit": "b7874a362b67d6577ec4ee33d2650deeadd5b64a",
+    "files": {
+      "include/IpcBridge.hpp": "302b114954f5c6ec81ab619e408bd4289239085f867f8d9067e82b8ec7239ffe",
+      "include/NetworkAdapter.hpp": "aa2f6ba5c7aff02c784f12f29c4eaf2d3b9260c6265130762ff6356cf39240bc",
+      "include/SafetyArbitrator.hpp": "aade43f83aa5bf914d7b7af138c015ca10e87d6a97aac827c888b842a23ace0f",
+      "include/SoaServiceManager.hpp": "e40df88518c899d9b8995fc7dcdb83665cb571959acfc08b23cd0e505b87e47d",
+      "src/IpcBridge.cpp": "95701ceae810322cc91f35990091d4fabe1aa360f9508b02a2ea75a50e4eedc8",
+      "src/SafetyArbitrator.cpp": "7d1a565f9767e8a6379d566a84ff9c6aa7380b25283bd5327140a2fa9b6a63dd"
+    }
+  },
+  "zonal-zero-trust-auth": {
+    "repository": "https://github.com/norxs-tech/zonal-zero-trust-auth",
+    "version": "2.1.6",
+    "commit": "6acbb43ef367ab5c61eb7b58e27cf66425d80ebd",
+    "files": {
+      "include/zzta/CryptoPlatformInterface.hpp": "ab8d5c2d760c5632ad7941c075e658c102a3cd75c03e00ff9a3d94220c183c64",
+      "include/zzta/SpdmProtocolEngine.hpp": "e31600b1c81cb1f188485b835aa896dc845f3b4770fcdc30606a76915a3e8d24",
+      "src/CryptoPlatformInterface.cpp": "626cf3d793f9ebcb88ce8b3b71917223723d87f9781106ca928fd13ad4324bf1",
+      "src/SpdmProtocolEngine.cpp": "71128e23ba118ab5e2a6e84a10c1cea54183ca7a50078c2a080299dad4882e0a"
+    }
+  }
+}
